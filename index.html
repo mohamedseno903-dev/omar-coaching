@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omar Saad Coaching | تدريب وتغذية أونلاين</title>
+<meta name="description" content="برنامج تمرين ونظام غذائي مخصص مع متابعة يومية من كوتش عمر سعد. Online fitness and nutrition coaching.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17151c;--card:#221e2b;--tx:#f4f2f8;--mu:#b9b3c7;--ac:#7c3aed;--hi:#c4b5fd;--ln:#3a3348}
+[data-theme=light]{--bg:#f6f5f9;--card:#fff;--tx:#1d1926;--mu:#575066;--ac:#6d28d9;--hi:#5b21b6;--ln:#d9d4e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 Cairo,sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
+[lang=en] body{font-family:Montserrat,sans-serif}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:420px;height:420px;border-radius:50%;border:60px double var(--ac);opacity:.12;inset-inline-end:-180px;top:80px}
+body:after{inset-inline:-200px auto;top:auto;bottom:-160px}
+header,main,footer{max-width:960px;margin:auto;padding:16px}
+header,nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+a{color:var(--hi)}h1{font-size:clamp(2rem,8vw,4rem);line-height:1.25;font-weight:900;margin:24px 0}h2{margin-top:40px;font-weight:900}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 1rem inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost{background:none;color:var(--tx);border:1px solid var(--ln)}.btn:disabled{opacity:.5}
+#theme{transition:transform .4s}[data-theme=light] #theme{transform:rotate(360deg)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px}.best{border:3px solid var(--ac)}
+.price{font-size:2rem;font-weight:900}del{color:var(--mu)}.tag{background:var(--ac);color:#fff;border-radius:20px;padding:0 10px;font-size:.85rem}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}
+label{display:block;margin:10px 0}form{max-width:460px}#msg{position:fixed;bottom:12px;inset-inline:12px;background:var(--ac);color:#fff;padding:12px;border-radius:8px;text-align:center}#msg:empty{display:none}
+.fab{position:fixed;bottom:16px;inset-inline-end:16px;border-radius:30px}footer{padding-bottom:80px}img{max-width:100%}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header></header><main id="app" aria-live="polite"></main><footer></footer><a class="btn fab" href="https://wa.me/201068702765" target="_blank" rel="noopener">WhatsApp</a><div id="msg" role="alert"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ضع بيانات مشروع Supabase هنا (anon key فقط، ليس service_role)
+const URL_='https://YOUR-PROJECT.supabase.co', KEY='YOUR-ANON-KEY', COACH='201068702765';
+const db=supabase.createClient(URL_,KEY);
+const D={
+home:['الرئيسية','Home'],packs:['الباقات','Packages'],login:['دخول','Log in'],reg:['تسجيل جديد','Register'],dash:['حسابي','My account'],admin:['لوحة المدرب','Coach panel'],out:['خروج','Log out'],
+hero:['تمرينك وأكلك متفصلين عليك','Training and food built around you'],sub:['تدريب وتغذية أونلاين مع كوتش عمر سعد ومتابعة يومية.','Online coaching with Coach Omar Saad, followed up daily.'],start:['ابدأ الآن','Start now'],
+about:['عن كوتش عمر سعد','About Coach Omar Saad'],bio:['كوتش عمر سعد طالب في كلية التربية الرياضية بجامعة الإسكندرية، وعنده 7 سنين خبرة في مجال الجيم. بيجمع بين الدراسة والخبرة العملية عشان يعمل لكل متدرب برنامج تمرين ونظام غذائي مناسبين لهدفه ومستواه وظروف يومه، ويتابعه خطوة بخطوة.','Coach Omar Saad is a student at the Faculty of Physical Education, Alexandria University, with 7 years of gym experience. He combines study and hands-on practice to build each trainee a training and nutrition plan that fits their goal, level and daily life, and follows up step by step.'],
+exp:['7 سنين خبرة في الجيم','7 years of gym experience'],edu:['طالب تربية رياضية، جامعة الإسكندرية','Physical Education student, Alexandria University'],
+prep:['قبل ما نبدأ، جهز المعلومات دي','Before we start, have this ready'],
+p1:['وزنك وطولك وسنك وهدفك','Your weight, height, age and goal'],p2:['بتتمرن فين: جيم ولا بيت، وكام يوم في الأسبوع','Where you train (gym or home) and how many days a week'],p3:['أكلك المعتاد، والأكل اللي مش بتحبه أو بيتعبك','What you usually eat, and foods you dislike or cannot have'],p4:['أي إصابات أو مشاكل صحية أو أدوية','Any injuries, health conditions or medication'],p5:['مواعيد شغلك أو دراستك ونومك','Your work or study and sleep schedule'],
+exp_t:['توقع إيه بشكل واقعي','What to realistically expect'],
+r1:['أول أسبوعين: تتعود على التمارين ونظام الأكل. تغيّر الميزان اليومي طبيعي ومش مقياس لوحده.','First two weeks: getting used to training and food. Daily scale changes are normal and not a measure on their own.'],
+r2:['بعد شهر لشهرين: غالبًا هتلاحظ فرق في القوة واللياقة، وممكن في المقاسات.','After one to two months: you will likely notice strength and fitness changes, and possibly measurements.'],
+r3:['من 3 شهور: التغير في الشكل بيبقى أوضح مع الالتزام. النتيجة بتختلف من شخص للتاني.','From three months: body changes get clearer with consistency. Results differ between people.'],
+photos:['للمقارنة الأسبوعية: صوّر في نفس المكان والإضاءة والوقت، ويفضل الصبح قبل الأكل.','For weekly comparison: same place, light and time, ideally in the morning before eating.'],
+calc:['احسب احتياجك التقريبي','Estimate your needs'],height:['الطول (سم)','Height (cm)'],weight:['الوزن (كجم)','Weight (kg)'],act:['نشاطك','Activity level'],l1:['قليل الحركة','Mostly sitting'],l2:['تمرين 3 إلى 4 أيام','Training 3–4 days'],l3:['تمرين 5 أيام أو أكتر','Training 5+ days'],go_calc:['احسب','Calculate'],
+res:['السعرات التقريبية للحفاظ على وزنك','Estimated calories to maintain your weight'],cnote:['للبالغين من 18 سنة. ده تقدير عام مش خطة غذائية ولا نصيحة طبية.','For adults 18+. A general estimate, not a diet plan or medical advice.'],
+health:['البرنامج مش بديل عن الدكتور. لو عندك مرض أو إصابة، أو حمل، استشير دكتورك قبل ما تبدأ.','This program does not replace a doctor. With an illness, injury or pregnancy, check with your doctor first.'],
+who:['البرنامج مناسب لمين؟','Who is it for?'],
+w1:['خسارة الدهون','Fat loss'],d1:['خطة أكل وتمرين تساعدك تنزل دهون بشكل منظم وتحافظ على العضل.','Food and training to lose fat steadily while keeping muscle.'],
+w2:['بناء العضل','Muscle gain'],d2:['تمرين متدرج وأكل كافي يدعم زيادة العضل.','Progressive training with enough food to support muscle growth.'],
+w3:['المبتدئين','Beginners'],d3:['تبدأ صح وتتعلم أداء التمارين من غير لخبطة.','Start right and learn the exercises without confusion.'],
+w4:['تحسين اللياقة','General fitness'],d4:['لو عايز صحة أحسن ونشاط أكتر في يومك.','For better health and more energy in your day.'],
+fu:['المتابعة بتمشي إزاي؟','How follow-up works'],
+fd:['يوميًا: تبلغ الكوتش على واتساب بالتزامك بالتمرين والأكل وأي مشكلة قابلتك.','Daily: tell the coach on WhatsApp how training and food went, and any problem.'],
+fw:['أسبوعيًا: تبعت وزنك وصور شكل الجسم، والكوتش يقارن التغيرات.','Weekly: send your weight and body photos so the coach can compare changes.'],
+fa:['عند الحاجة: الخطة بتتعدل حسب تقدمك.','When needed: the plan is adjusted to your progress.'],
+q4:['محتاج خبرة سابقة في الجيم؟','Do I need gym experience?'],a4:['لا، البرنامج بيتعمل على حسب مستواك.','No, the program is built around your level.'],
+q5:['أدفع إزاي؟','How do I pay?'],a5:['إنستاباي أو فودافون كاش، وترفع صورة التحويل من الموقع.','InstaPay or Vodafone Cash, then upload the transfer screenshot here.'],
+q6:['لو عندي إصابة أو حالة صحية؟','What if I have an injury or health condition?'],a6:['بلغ الكوتش قبل ما تبدأ، واستشير دكتورك الأول.','Tell the coach before you start, and check with your doctor first.'],
+ready:['جاهز تبدأ؟','Ready to start?'],
+get:['اللي هتاخده','What you get'],b1:['برنامج تمرين مصمم ليك أنت فقط','A training program designed only for you'],b2:['نظام غذائي مظبوط على احتياجك','A nutrition plan tailored to your needs'],b3:['متابعة يومية على خطتك','Daily follow-up on your plan'],b4:['متابعة أسبوعية لشكل الجسم والتغيرات','Weekly check-in on body shape and changes'],b5:['تواصل مباشر مع الكوتش على واتساب','Direct WhatsApp contact with the coach'],adj:['تعديل الخطة حسب تقدمك','Plan adjusted to your progress'],
+how:['إزاي تشترك','How it works'],h1:['سجل حسابك واختار الباقة','Register and pick a package'],h2:['حوّل المبلغ وارفع صورة التحويل','Transfer and upload the screenshot'],h3:['الكوتش يراجع ويتواصل معاك','The coach verifies and contacts you'],
+faq:['أسئلة شائعة','FAQ'],q1:['الاشتراك بيتفعل إمتى؟','When is it activated?'],a1:['بعد ما الكوتش يراجع التحويل ويوافق.','After the coach verifies your transfer and approves.'],q2:['ينفع أقل من 18 سنة؟','Can under-18s join?'],a2:['أيوه بموافقة ولي الأمر.','Yes, with guardian consent.'],q3:['نسيت كلمة السر؟','Forgot password?'],a3:['ابعت للكوتش على واتساب وهيعملك كلمة جديدة.','Message the coach on WhatsApp for a reset.'],
+name:['الاسم بالكامل','Full name'],age:['السن','Age'],gender:['النوع','Gender'],m:['ذكر','Male'],f:['أنثى','Female'],phone:['رقم الواتساب','WhatsApp number'],pass:['كلمة السر (8 أحرف على الأقل)','Password (8+ characters)'],guard:['ولي أمري موافق (لأقل من 18)','My guardian consents (under 18)'],
+forgot:['نسيت كلمة السر','Forgot password'],m1:['شهر','Monthly'],m3:['3 شهور','3 months'],m12:['سنة','Yearly'],best:['أفضل قيمة','Best value'],off:['خصم','off'],egp:['جنيه','EGP'],dur:['المدة','Duration'],mo:['شهر','month(s)'],conf:['تأكيد الاشتراك','Confirm subscription'],
+pay:['الدفع','Payment'],to:['حوّل عبر إنستاباي أو فودافون كاش إلى','Send via InstaPay or Vodafone Cash to'],copy:['انسخ الرقم','Copy number'],copied:['تم النسخ','Copied'],method:['طريقة الدفع','Method'],sender:['رقم المحوِّل أو اسم مستخدم إنستاباي','Sender phone or InstaPay username'],shot:['صورة التحويل (JPG/PNG/WEBP حتى 5 ميجا)','Screenshot (JPG/PNG/WEBP, max 5 MB)'],send:['إرسال الطلب','Send request'],
+done:['تم استلام طلبك. هنراجع الدفع ونتواصل معاك على واتساب لإتمام اشتراكك.','Your request has been received. We will verify your payment and contact you on WhatsApp to complete your subscription.'],wa:['افتح واتساب','Open WhatsApp'],
+pending:['قيد المراجعة','Pending'],active:['نشط','Active'],rejected:['مرفوض','Rejected'],expired:['منتهي','Expired'],from:['من','From'],till:['إلى','To'],none:['لا توجد طلبات. اختار باقة للبدء.','No requests yet. Pick a package to start.'],
+ok:['موافقة','Approve'],no:['رفض','Reject'],view:['صورة التحويل','Screenshot'],search:['ابحث بالاسم أو الرقم','Search name or number'],all:['الكل','All'],trainees:['المتدربين','Trainees'],prices:['أسعار الباقات','Package prices'],texts:['تعديل النصوص','Edit texts'],save:['حفظ','Save'],saved:['تم الحفظ','Saved'],
+e_phone:['رقم غير صحيح','Invalid number'],e_data:['راجع البيانات: الاسم، السن (10-90)، كلمة السر، وموافقة ولي الأمر.','Check name, age (10–90), password and guardian consent.'],e_login:['الرقم أو كلمة السر غلط','Wrong number or password'],e_file:['اختار صورة صحيحة أقل من 5 ميجا','Choose a valid image under 5 MB'],e_gen:['حصل خطأ، حاول تاني. لو عندك طلب قيد المراجعة استنى الرد.','Something went wrong. If a request is already pending, please wait.'],
+priv:['سياسة الخصوصية','Privacy policy'],ptxt:['بنجمع الاسم والسن والنوع ورقم الواتساب وبيانات وصورة التحويل لإدارة اشتراكك فقط. يطلع عليها أنت والمدرب، ولا نبيعها. لطلب التعديل أو الحذف كلمنا على واتساب.','We collect your name, age, gender, WhatsApp number and transfer details and screenshot only to manage your subscription. Only you and the coach see them; we never sell them. Message us on WhatsApp to correct or delete them.']};
+let L=localStorage.lang||'ar',me=null,isAdmin=false,packs=[{id:'m1',months:1,old:400,price:300},{id:'m3',months:3,old:900,price:800},{id:'m12',months:12,old:1500,price:1200}];
+document.documentElement.dataset.theme=localStorage.theme||'dark';
+const t=k=>(D[k]||[k,k])[L=='ar'?0:1], $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=k=>esc(t(k)), say=k=>{$('#msg').textContent=t(k);setTimeout(()=>$('#msg').textContent='',4000)};
+const go=h=>location.hash==='#'+h?render():location.hash=h;
+const wa=m=>`https://wa.me/${COACH}?text=${encodeURIComponent(m)}`;
+function phone(v){let n=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^00/,'');if(/^01\d{9}$/.test(n))n='2'+n;return /^[1-9]\d{9,14}$/.test(n)?n:null}
+const email=p=>p+'@phone.omarsaad.app';
+const field=(n,label,type='text',x='')=>`<label>${T(label)}<input name="${n}" type="${type}" required ${x}></label>`;
+const link=(h,k,c='')=>`<a class="${c}" href="#${h}">${T(k)}</a>`;
+function price(p){return `<del>${p.old} ${T('egp')}</del> <span class="tag">${Math.round((1-p.price/p.old)*100)}% ${T('off')}</span><div class="price">${p.price} ${T('egp')}</div>`}
+const cards=()=>`<div class="grid">${packs.map(p=>`<a class="card ${p.id=='m12'?'best':''}" style="text-decoration:none;color:inherit" href="#pkg/${p.id}">${p.id=='m12'?`<span class="tag">${T('best')}</span>`:''}<h3>${T(p.id)}</h3>${price(p)}</a>`).join('')}</div>`;
+const state=s=>s.status=='active'&&s.end_date<new Date().toLocaleDateString('en-CA')?'expired':s.status;
+const sub=s=>`<b>${T(s.package_id)}</b> | ${s.amount} ${T('egp')} <span class="tag">${T(state(s))}</span>${s.start_date?`<div>${T('from')} ${s.start_date} ${T('till')} ${s.end_date}</div>`:''}`;
+
+const V={
+home:()=>`<h1>${T('hero')}</h1><p>${T('sub')}</p>${link('packs','start','btn')}
+<h2>${T('about')}</h2><div class="card"><p>${T('bio')}</p><div class="row"><span class="tag">${T('exp')}</span><span class="tag">${T('edu')}</span></div></div>
+<h2>${T('who')}</h2><div class="grid">${[1,2,3,4].map(i=>`<div class="card"><h3>${T('w'+i)}</h3><p>${T('d'+i)}</p></div>`).join('')}</div>
+<h2>${T('get')}</h2><div class="grid">${[1,2,3,4,5].map(i=>`<div class="card">${T('b'+i)}</div>`).join('')}</div>
+<h2>${T('fu')}</h2><div class="card">${['fd','fw','fa'].map(k=>`<p>${T(k)}</p>`).join('')}</div>
+<h2>${T('prep')}</h2><ul class="card">${[1,2,3,4,5].map(i=>`<li>${T('p'+i)}</li>`).join('')}</ul>
+<h2>${T('exp_t')}</h2><div class="grid">${[1,2,3].map(i=>`<div class="card">${T('r'+i)}</div>`).join('')}</div><p>${T('photos')}</p>
+<h2>${T('calc')}</h2><form id="calc">${field('age','age','number','min=18 max=90')}<label>${T('gender')}<select name="gender"><option value="male">${T('m')}</option><option value="female">${T('f')}</option></select></label>${field('height','height','number','min=130 max=220')}${field('weight','weight','number','min=35 max=250 step=0.1')}<label>${T('act')}<select name="act"><option value="1.2">${T('l1')}</option><option value="1.45">${T('l2')}</option><option value="1.65">${T('l3')}</option></select></label><button class="btn">${T('go_calc')}</button><p id="out_c" role="status"></p><small>${T('cnote')}</small></form>
+<h2>${T('how')}</h2><ol>${[1,2,3].map(i=>`<li>${T('h'+i)}</li>`).join('')}</ol>
+<h2>${T('faq')}</h2>${[1,2,3,4,5,6].map(i=>`<details class="card"><summary>${T('q'+i)}</summary><p>${T('a'+i)}</p></details>`).join('')}
+<p class="card">${T('health')}</p>
+<h2>${T('ready')}</h2>${cards()}`,
+packs:()=>`<h2>${T('packs')}</h2>${cards()}`,
+pkg:p=>`<div class="card"><h2>${T(p.id)}</h2>${price(p)}<ul>${['b1','b2','b3','b4','adj','b5'].map(k=>`<li>${T(k)}</li>`).join('')}<li>${T('dur')}: ${p.months} ${T('mo')}</li></ul><a class="btn" href="#pay/${p.id}">${T('conf')}</a></div>`,
+reg:()=>`<h2>${T('reg')}</h2><form id="reg">${field('full_name','name','text','minlength=3 maxlength=80')}${field('age','age','number','min=10 max=90')}<label>${T('gender')}<select name="gender"><option value="male">${T('m')}</option><option value="female">${T('f')}</option></select></label>${field('phone','phone','tel')}${field('pass','pass','password','minlength=8')}<label><input type="checkbox" name="guard" style="width:auto"> ${T('guard')}</label><button class="btn">${T('reg')}</button></form><p>${link('login','login')}</p>`,
+login:()=>`<h2>${T('login')}</h2><form id="login">${field('phone','phone','tel')}${field('pass','pass','password')}<button class="btn">${T('login')}</button></form><p>${link('reg','reg')} | <a href="${wa(t('forgot'))}" target="_blank" rel="noopener">${T('forgot')}</a></p>`,
+pay:p=>`<h2>${T('pay')}: ${T(p.id)}</h2>${price(p)}<div class="card">${T('to')}<div class="price" dir="ltr">01068702765</div><button class="btn ghost" data-copy>${T('copy')}</button></div><form id="pay" data-id="${p.id}"><label>${T('method')}<select name="method"><option value="instapay">InstaPay</option><option value="vodafone">Vodafone Cash</option></select></label>${field('sender','sender','text','minlength=3 maxlength=60')}${field('file','shot','file','accept="image/jpeg,image/png,image/webp"')}<button class="btn">${T('send')}</button></form>`,
+done:p=>`<h2>${T('done')}</h2><a class="btn" target="_blank" rel="noopener" href="${wa((L=='ar'?'مرحباً، أنا ':'Hi, I am ')+me.full_name+' - '+t(p.id))}">${T('wa')}</a> ${link('dash','dash')}`,
+privacy:()=>`<h2>${T('priv')}</h2><p>${T('ptxt')}</p>`,
+dash:async()=>{const{data=[]}=await db.from('subscriptions').select().eq('user_id',me.id).order('created_at',{ascending:false});return `<h2>${esc(me.full_name)}</h2><p>${T('age')}: ${me.age} | ${T(me.gender=='male'?'m':'f')} | <bdi>${me.phone}</bdi></p>${data?.length?data.map(s=>`<div class="card">${sub(s)}</div>`).join(''):`<p>${T('none')}</p>${link('packs','packs','btn')}`}`},
+admin:async()=>{const[a,b]=await Promise.all([db.from('profiles').select(),db.from('subscriptions').select().order('created_at',{ascending:false})]);const P=a.data||[],S=b.data||[];
+return `<h2>${T('trainees')}</h2><div class="row"><input id="q" placeholder="${T('search')}"><select id="st">${['all','pending','active','rejected','expired'].map(k=>`<option value="${k}">${T(k)}</option>`).join('')}</select></div>${P.map(u=>{const x=S.filter(s=>s.user_id==u.id);return `<div class="card u" data-q="${esc((u.full_name+' '+u.phone).toLowerCase())}" data-s="${x.map(state).join(' ')}"><b>${esc(u.full_name)}</b> | ${u.age} | ${T(u.gender=='male'?'m':'f')} | <a href="https://wa.me/${u.phone}" target="_blank" rel="noopener">${u.phone}</a>${x.map(s=>`<div>${sub(s)}<div>${esc(s.method)}: <bdi>${esc(s.sender)}</bdi></div><button class="btn ghost" data-img="${esc(s.receipt_path)}">${T('view')}</button> ${s.status=='pending'?`<button class="btn" data-set="active" data-id="${s.id}">${T('ok')}</button> <button class="btn ghost" data-set="rejected" data-id="${s.id}">${T('no')}</button>`:''}</div>`).join('')}</div>`}).join('')}
+<h2>${T('prices')}</h2>${packs.map(p=>`<form class="price-f row" data-id="${p.id}"><b>${T(p.id)}</b>${field('old','—','number',`value=${p.old} min=1`)}${field('price','egp','number',`value=${p.price} min=1`)}<button class="btn">${T('save')}</button></form>`).join('')}
+<h2>${T('texts')}</h2><form id="txt"><select name="key">${Object.keys(D).map(k=>`<option value="${k}">${esc(D[k][0].slice(0,45))}</option>`).join('')}</select><label>عربي<textarea name="ar" required>${T0(0)}</textarea></label><label>English<textarea name="en" dir="ltr" required>${T0(1)}</textarea></label><button class="btn">${T('save')}</button></form>`}};
+const T0=i=>esc(D[Object.keys(D)[0]][i]);
+let seq=0;
+async function render(){
+const n=++seq;let[r,id]=location.hash.slice(1).split('/');r=V[r]?r:'home';
+const p=packs.find(x=>x.id==id);
+if(['pkg','pay','done'].includes(r)&&!p)r='packs';
+if(['pay','done','dash','admin'].includes(r)&&!me){sessionStorage.back=location.hash.slice(1);return go('reg')}
+if(r=='admin'&&!isAdmin)return go('dash');
+document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+$('header').innerHTML=`<a href="#home"><b>Omar Saad Coaching</b></a><nav>${link('packs','packs')}${me?link('dash','dash')+(isAdmin?link('admin','admin'):'')+`<button class="btn ghost" id="out">${T('out')}</button>`:link('login','login')}<button class="btn ghost" id="lang">${L=='ar'?'English':'عربي'}</button><button class="btn ghost" id="theme" aria-label="dark / light">◐</button></nav>`;
+$('footer').innerHTML=`<hr>${link('privacy','priv')} | <a href="${wa('')}">WhatsApp</a> | © Omar Saad Coaching`;
+const html=await V[r](p);if(n==seq){$('#app').innerHTML=html;scrollTo(0,0)}
+}
+async function session(){
+const{data:{session:s}}=await db.auth.getSession();me=null;isAdmin=false;
+if(s){me=(await db.from('profiles').select().eq('id',s.user.id).single()).data;isAdmin=!!(await db.from('admins').select().eq('id',s.user.id).maybeSingle()).data}
+}
+const after=async()=>{await session();const b=sessionStorage.back||'dash';sessionStorage.removeItem('back');go(b)};
+addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),btn=f.querySelector('button');btn.disabled=true;
+try{
+if(f.id=='calc'){const k=Math.round((10*v.weight+6.25*v.height-5*v.age+(v.gender=='male'?5:-161))*v.act/50)*50;$('#out_c').textContent=t('res')+': '+k}
+else if(f.id=='reg'){const ph=phone(v.phone);if(!ph)return say('e_phone');if(v.full_name.trim().length<3||(v.age<18&&!v.guard))return say('e_data');
+const{data,error}=await db.auth.signUp({email:email(ph),password:v.pass,options:{data:{full_name:v.full_name.trim(),age:+v.age,gender:v.gender,phone:ph,guardian:!!v.guard}}});if(error||!data.session)return say('e_gen');await after()}
+else if(f.id=='login'){const{error}=await db.auth.signInWithPassword({email:email(phone(v.phone)),password:v.pass});if(error)return say('e_login');await after()}
+else if(f.id=='pay'){const x=v.file,ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[x.type];if(!ext||x.size>5242880)return say('e_file');
+const path=`${me.id}/${crypto.randomUUID()}.${ext}`;let{error}=await db.storage.from('receipts').upload(path,x);if(error)return say('e_file');
+({error}=await db.from('subscriptions').insert({package_id:f.dataset.id,method:v.method,sender:v.sender.trim(),receipt_path:path}));if(error)return say('e_gen');go('done/'+f.dataset.id)}
+else if(f.id=='txt'){const{error}=await db.from('texts').upsert(v);if(error)return say('e_gen');D[v.key]=[v.ar,v.en];say('saved')}
+else{const{error}=await db.from('packages').update({old:+v.old,price:+v.price}).eq('id',f.dataset.id);if(error)return say('e_gen');await load();say('saved')}
+}finally{btn.disabled=false}});
+addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id=='lang'){L=localStorage.lang=L=='ar'?'en':'ar';render()}
+if(b.id=='theme'){const h=document.documentElement.dataset;h.theme=localStorage.theme=h.theme=='dark'?'light':'dark'}
+if(b.id=='out'){await db.auth.signOut();await session();go('home')}
+if('copy'in b.dataset){await navigator.clipboard.writeText('01068702765');say('copied')}
+if(b.dataset.img){const w=open();const{data}=await db.storage.from('receipts').createSignedUrl(b.dataset.img,60);data&&w?w.location=data.signedUrl:say('e_gen')}
+if(b.dataset.set){const{error}=await db.from('subscriptions').update({status:b.dataset.set}).eq('id',b.dataset.id);error?say('e_gen'):render()}});
+addEventListener('input',e=>{if(e.target.name=='key'){const f=e.target.form;[f.ar.value,f.en.value]=D[e.target.value]}
+if(['q','st'].includes(e.target.id))document.querySelectorAll('.u').forEach(c=>c.hidden=!c.dataset.q.includes($('#q').value.toLowerCase())||($('#st').value!='all'&&!c.dataset.s.split(' ').includes($('#st').value)))});
+async function load(){const[a,b]=await Promise.all([db.from('packages').select().order('months'),db.from('texts').select()]);if(a.data?.length)packs=a.data;b.data?.forEach(x=>D[x.key]=[x.ar,x.en])}
+addEventListener('hashchange',render);
+render();Promise.all([load(),session()]).finally(render);
+</script>
+</body></html>
