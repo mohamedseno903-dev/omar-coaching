@@ -352,7 +352,7 @@ const path=`${me.id}/${crypto.randomUUID()}.${ext}`;let{error}=await db.storage.
 ({error}=await db.from('subscriptions').insert({package_id:f.dataset.id,method:v.method,sender:v.sender.trim(),receipt_path:path}));if(error)return say('e_gen');go('done/'+f.dataset.id)}
 else if(f.id=='txt'){const{error}=await db.from('texts').upsert(v);if(error)return say('e_gen');D[v.key]=[v.ar,v.en];say('saved')}
 else{const{error}=await db.from('packages').update({old:+v.old,price:+v.price}).eq('id',f.dataset.id);if(error)return say('e_gen');await load();say('saved')}
-}finally{btn.disabled=false}});
+}catch(err){console.error('Form error:',err);$('#msg').textContent='خطأ غير متوقع: '+(err?.message||String(err));}finally{btn.disabled=false}});
 addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id=='lang'){L=localStorage.lang=L=='ar'?'en':'ar';render()}
 if(b.id=='theme'){const h=document.documentElement.dataset;h.theme=localStorage.theme=h.theme=='dark'?'light':'dark'}
