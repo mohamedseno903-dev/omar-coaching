@@ -88,7 +88,8 @@ const cards=()=>`<div class="grid">${packs.map(p=>`<a class="card ${p.id=='ultim
 const state=s=>s.status=='active'&&s.end_date<new Date().toLocaleDateString('en-CA')?'expired':s.status;
 const sub=s=>`<b>${T(s.package_id)}</b> | ${s.amount} ${T('egp')} <span class="tag">${T(state(s))}</span>${s.start_date?`<div>${T('from')} ${s.start_date} ${T('till')} ${s.end_date}</div>`:''}`;
 
-const packageFeatures={silver:['تمرين مناسب لهدفك ومستواك','إرشادات غذائية أساسية','متابعة أسبوعية مختصرة'],diamond:['برنامج تمرين مخصص','نظام غذائي مخصص','متابعة أسبوعية وتقييم التقدم','تعديل الخطة عند الحاجة'],elite:['كل مميزات Diamond','متابعة أقرب ومنتظمة','تعديلات للخطة حسب التقدم','تواصل مباشر مع الكوتش على واتساب'],ultimate:['كل مميزات Elite','متابعة يومية','أولوية في الرد والمتابعة','مراجعة دورية شاملة للخطة']};\nconst V={
+const packageFeatures={silver:[['تمرين مناسب لهدفك ومستواك','Training plan suited to your goal and level'],['إرشادات غذائية أساسية','Basic nutrition guidance'],['متابعة أسبوعية مختصرة','Weekly check-in']],diamond:[['برنامج تمرين مخصص','Personalized training plan'],['نظام غذائي مخصص','Personalized nutrition plan'],['متابعة أسبوعية وتقييم التقدم','Weekly follow-up and progress review'],['تعديل الخطة عند الحاجة','Plan adjustments when needed']],elite:[['كل مميزات Diamond','Everything in Diamond'],['متابعة أقرب ومنتظمة','Closer, regular follow-up'],['تعديلات للخطة حسب التقدم','Plan updates based on progress'],['تواصل مباشر مع الكوتش على واتساب','Direct WhatsApp contact with the coach']],ultimate:[['كل مميزات Elite','Everything in Elite'],['متابعة يومية','Daily follow-up'],['أولوية في الرد والمتابعة','Priority replies and follow-up'],['مراجعة دورية شاملة للخطة','Comprehensive plan review']]};
+const V={
 home:()=>`<h1>${T('hero')}</h1><p>${T('sub')}</p>${link('packs','start','btn')}
 <h2>${T('about')}</h2><div class="card"><p>${T('bio')}</p><div class="row"><span class="tag">${T('exp')}</span><span class="tag">${T('edu')}</span></div></div>
 <h2>${T('who')}</h2><div class="grid">${[1,2,3,4].map(i=>`<div class="card"><h3>${T('w'+i)}</h3><p>${T('d'+i)}</p></div>`).join('')}</div>
@@ -102,7 +103,7 @@ home:()=>`<h1>${T('hero')}</h1><p>${T('sub')}</p>${link('packs','start','btn')}
 <p class="card">${T('health')}</p>
 <h2>${T('ready')}</h2>${cards()}`,
 packs:()=>`<h2>${T('packs')}</h2>${cards()}`,
-pkg:p=>`<div class="card"><h2>${T(p.id)}</h2>${price(p)}<ul>${packageFeatures[p.id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#pay/${p.id}">${T('conf')}</a></div>`,
+pkg:p=>`<div class="card"><h2>${T(p.id)}</h2>${price(p)}<ul>${packageFeatures[p.id].map(x=>`<li>${esc(x[L=='ar'?0:1])}</li>`).join('')}</ul><a class="btn" href="#pay/${p.id}">${T('conf')}</a></div>`,
 reg:()=>`<h2>${T('reg')}</h2><form id="reg">${field('full_name','name','text','minlength=3 maxlength=80')}${field('age','age','number','min=10 max=90')}<label>${T('gender')}<select name="gender"><option value="male">${T('m')}</option><option value="female">${T('f')}</option></select></label>${field('phone','phone','tel')}${field('pass','pass','password','minlength=8')}<label><input type="checkbox" name="guard" style="width:auto"> ${T('guard')}</label><button class="btn">${T('reg')}</button></form><p>${link('login','login')}</p>`,
 login:()=>`<h2>${T('login')}</h2><form id="login">${field('phone','phone','tel')}${field('pass','pass','password')}<button class="btn">${T('login')}</button></form><p>${link('reg','reg')} | <a href="${wa(t('forgot'))}" target="_blank" rel="noopener">${T('forgot')}</a></p>`,
 pay:p=>`<h2>${T('pay')}: ${T(p.id)}</h2>${price(p)}<div class="card">${T('to')}<div class="price" dir="ltr">01002915031</div><button class="btn ghost" data-copy>${T('copy')}</button><p>ابعت صورة التحويل على واتساب: <bdi>01068702765</bdi></p></div><p class="card">بعد تفعيل الاشتراك لا يمكن استرداد المبلغ المدفوع.</p><form id="pay" data-id="${p.id}"><label>${T('method')}<select name="method"><option value="instapay">InstaPay</option><option value="vodafone">Vodafone Cash</option></select></label>${field('sender','sender','text','minlength=3 maxlength=60')}${field('file','shot','file','accept="image/jpeg,image/png,image/webp"')}<button class="btn">${T('send')}</button></form>`,
@@ -152,7 +153,7 @@ if(b.dataset.img){const w=open();const{data}=await db.storage.from('receipts').c
 if(b.dataset.set){const{error}=await db.from('subscriptions').update({status:b.dataset.set}).eq('id',b.dataset.id);error?say('e_gen'):render()}});
 addEventListener('input',e=>{if(e.target.name=='key'){const f=e.target.form;[f.ar.value,f.en.value]=D[e.target.value]}
 if(['q','st'].includes(e.target.id))document.querySelectorAll('.u').forEach(c=>c.hidden=!c.dataset.q.includes($('#q').value.toLowerCase())||($('#st').value!='all'&&!c.dataset.s.split(' ').includes($('#st').value)))});
-async function load(){const[a,b]=await Promise.all([db.from('packages').select().order('months'),db.from('texts').select()]);if(a.data?.length)packs=a.data;b.data?.forEach(x=>D[x.key]=[x.ar,x.en])}
+async function load(){const[a,b]=await Promise.all([db.from('packages').select().order('months'),db.from('texts').select()]);if(a.data?.length)packs=a.data.filter(x=>['silver','diamond','elite','ultimate'].includes(x.id));b.data?.forEach(x=>D[x.key]=[x.ar,x.en])}
 addEventListener('hashchange',render);
 render();Promise.all([load(),session()]).finally(render);
 </script>
