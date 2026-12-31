@@ -34,10 +34,11 @@ create table if not exists public.packages (
 );
 
 insert into public.packages (id, months, old, price) values
-  ('m1', 1, 400, 300),
-  ('m3', 3, 900, 800),
-  ('m12', 12, 1500, 1200)
-on conflict (id) do nothing;
+  ('silver', 1, 200, 200),
+  ('diamond', 1, 500, 500),
+  ('elite', 2, 800, 800),
+  ('ultimate', 3, 1000, 1000)
+on conflict (id) do update set months = excluded.months, old = excluded.old, price = excluded.price;
 
 create table if not exists public.texts (
   key text primary key,
