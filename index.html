@@ -153,7 +153,7 @@ if(b.dataset.img){const w=open();const{data}=await db.storage.from('receipts').c
 if(b.dataset.set){const{error}=await db.from('subscriptions').update({status:b.dataset.set}).eq('id',b.dataset.id);error?say('e_gen'):render()}});
 addEventListener('input',e=>{if(e.target.name=='key'){const f=e.target.form;[f.ar.value,f.en.value]=D[e.target.value]}
 if(['q','st'].includes(e.target.id))document.querySelectorAll('.u').forEach(c=>c.hidden=!c.dataset.q.includes($('#q').value.toLowerCase())||($('#st').value!='all'&&!c.dataset.s.split(' ').includes($('#st').value)))});
-async function load(){const[a,b]=await Promise.all([db.from('packages').select().order('months'),db.from('texts').select()]);if(a.data?.length)packs=a.data.filter(x=>['silver','diamond','elite','ultimate'].includes(x.id));b.data?.forEach(x=>D[x.key]=[x.ar,x.en])}
+async function load(){const[a,b]=await Promise.all([db.from('packages').select().order('months'),db.from('texts').select()]);const currentPackages=(a.data||[]).filter(x=>['silver','diamond','elite','ultimate'].includes(x.id));if(currentPackages.length)packs=currentPackages;b.data?.forEach(x=>D[x.key]=[x.ar,x.en])}
 addEventListener('hashchange',render);
 render();Promise.all([load(),session()]).finally(render);
 </script>
