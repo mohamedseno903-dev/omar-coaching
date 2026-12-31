@@ -35,7 +35,7 @@ const URL_='https://YOUR-PROJECT.supabase.co', KEY='YOUR-ANON-KEY', COACH='20106
 const db=supabase.createClient(URL_,KEY);
 const D={
 home:['الرئيسية','Home'],packs:['الباقات','Packages'],login:['دخول','Log in'],reg:['تسجيل جديد','Register'],dash:['حسابي','My account'],admin:['لوحة المدرب','Coach panel'],out:['خروج','Log out'],
-hero:['تمرينك وأكلك متفصلين عليك','Training and food built around you'],sub:['تدريب وتغذية أونلاين مع كوتش عمر سعد ومتابعة يومية.','Online coaching with Coach Omar Saad, followed up daily.'],start:['ابدأ الآن','Start now'],
+silver:['Silver','Silver'],diamond:['Diamond','Diamond'],elite:['Elite','Elite'],ultimate:['Ultimate','Ultimate'],hero:['تمرينك وأكلك متفصلين عليك','Training and food built around you'],sub:['تدريب وتغذية أونلاين مع كوتش عمر سعد ومتابعة يومية.','Online coaching with Coach Omar Saad, followed up daily.'],start:['ابدأ الآن','Start now'],
 about:['عن كوتش عمر سعد','About Coach Omar Saad'],bio:['كوتش عمر سعد طالب في كلية التربية الرياضية بجامعة الإسكندرية، وعنده 7 سنين خبرة في مجال الجيم. بيجمع بين الدراسة والخبرة العملية عشان يعمل لكل متدرب برنامج تمرين ونظام غذائي مناسبين لهدفه ومستواه وظروف يومه، ويتابعه خطوة بخطوة.','Coach Omar Saad is a student at the Faculty of Physical Education, Alexandria University, with 7 years of gym experience. He combines study and hands-on practice to build each trainee a training and nutrition plan that fits their goal, level and daily life, and follows up step by step.'],
 exp:['7 سنين خبرة في الجيم','7 years of gym experience'],edu:['طالب تربية رياضية، جامعة الإسكندرية','Physical Education student, Alexandria University'],
 prep:['قبل ما نبدأ، جهز المعلومات دي','Before we start, have this ready'],
@@ -72,7 +72,7 @@ pending:['قيد المراجعة','Pending'],active:['نشط','Active'],rejecte
 ok:['موافقة','Approve'],no:['رفض','Reject'],view:['صورة التحويل','Screenshot'],search:['ابحث بالاسم أو الرقم','Search name or number'],all:['الكل','All'],trainees:['المتدربين','Trainees'],prices:['أسعار الباقات','Package prices'],texts:['تعديل النصوص','Edit texts'],save:['حفظ','Save'],saved:['تم الحفظ','Saved'],
 e_phone:['رقم غير صحيح','Invalid number'],e_data:['راجع البيانات: الاسم، السن (10-90)، كلمة السر، وموافقة ولي الأمر.','Check name, age (10–90), password and guardian consent.'],e_login:['الرقم أو كلمة السر غلط','Wrong number or password'],e_file:['اختار صورة صحيحة أقل من 5 ميجا','Choose a valid image under 5 MB'],e_gen:['حصل خطأ، حاول تاني. لو عندك طلب قيد المراجعة استنى الرد.','Something went wrong. If a request is already pending, please wait.'],
 priv:['سياسة الخصوصية','Privacy policy'],ptxt:['بنجمع الاسم والسن والنوع ورقم الواتساب وبيانات وصورة التحويل لإدارة اشتراكك فقط. يطلع عليها أنت والمدرب، ولا نبيعها. لطلب التعديل أو الحذف كلمنا على واتساب.','We collect your name, age, gender, WhatsApp number and transfer details and screenshot only to manage your subscription. Only you and the coach see them; we never sell them. Message us on WhatsApp to correct or delete them.']};
-let L=localStorage.lang||'ar',me=null,isAdmin=false,packs=[{id:'m1',months:1,old:400,price:300},{id:'m3',months:3,old:900,price:800},{id:'m12',months:12,old:1500,price:1200}];
+let L=localStorage.lang||'ar',me=null,isAdmin=false,packs=[{id:'silver',months:1,old:200,price:200},{id:'diamond',months:1,old:500,price:500},{id:'elite',months:2,old:800,price:800},{id:'ultimate',months:3,old:1000,price:1000}];
 document.documentElement.dataset.theme=localStorage.theme||'dark';
 const t=k=>(D[k]||[k,k])[L=='ar'?0:1], $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -83,12 +83,12 @@ function phone(v){let n=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d
 const email=p=>p+'@phone.omarsaad.app';
 const field=(n,label,type='text',x='')=>`<label>${T(label)}<input name="${n}" type="${type}" required ${x}></label>`;
 const link=(h,k,c='')=>`<a class="${c}" href="#${h}">${T(k)}</a>`;
-function price(p){return `<del>${p.old} ${T('egp')}</del> <span class="tag">${Math.round((1-p.price/p.old)*100)}% ${T('off')}</span><div class="price">${p.price} ${T('egp')}</div>`}
-const cards=()=>`<div class="grid">${packs.map(p=>`<a class="card ${p.id=='m12'?'best':''}" style="text-decoration:none;color:inherit" href="#pkg/${p.id}">${p.id=='m12'?`<span class="tag">${T('best')}</span>`:''}<h3>${T(p.id)}</h3>${price(p)}</a>`).join('')}</div>`;
+function price(p){return `<div class="price">${p.price} ${T('egp')}</div><div>${T('dur')}: ${p.months} ${T('mo')}</div>`}
+const cards=()=>`<div class="grid">${packs.map(p=>`<a class="card ${p.id=='ultimate'?'best':''}" style="text-decoration:none;color:inherit" href="#pkg/${p.id}">${p.id=='ultimate'?`<span class="tag">${T('best')}</span>`:''}<h3>${T(p.id)}</h3>${price(p)}</a>`).join('')}</div>`;
 const state=s=>s.status=='active'&&s.end_date<new Date().toLocaleDateString('en-CA')?'expired':s.status;
 const sub=s=>`<b>${T(s.package_id)}</b> | ${s.amount} ${T('egp')} <span class="tag">${T(state(s))}</span>${s.start_date?`<div>${T('from')} ${s.start_date} ${T('till')} ${s.end_date}</div>`:''}`;
 
-const V={
+const packageFeatures={silver:['تمرين مناسب لهدفك ومستواك','إرشادات غذائية أساسية','متابعة أسبوعية مختصرة'],diamond:['برنامج تمرين مخصص','نظام غذائي مخصص','متابعة أسبوعية وتقييم التقدم','تعديل الخطة عند الحاجة'],elite:['كل مميزات Diamond','متابعة أقرب ومنتظمة','تعديلات للخطة حسب التقدم','تواصل مباشر مع الكوتش على واتساب'],ultimate:['كل مميزات Elite','متابعة يومية','أولوية في الرد والمتابعة','مراجعة دورية شاملة للخطة']};\nconst V={
 home:()=>`<h1>${T('hero')}</h1><p>${T('sub')}</p>${link('packs','start','btn')}
 <h2>${T('about')}</h2><div class="card"><p>${T('bio')}</p><div class="row"><span class="tag">${T('exp')}</span><span class="tag">${T('edu')}</span></div></div>
 <h2>${T('who')}</h2><div class="grid">${[1,2,3,4].map(i=>`<div class="card"><h3>${T('w'+i)}</h3><p>${T('d'+i)}</p></div>`).join('')}</div>
@@ -102,10 +102,10 @@ home:()=>`<h1>${T('hero')}</h1><p>${T('sub')}</p>${link('packs','start','btn')}
 <p class="card">${T('health')}</p>
 <h2>${T('ready')}</h2>${cards()}`,
 packs:()=>`<h2>${T('packs')}</h2>${cards()}`,
-pkg:p=>`<div class="card"><h2>${T(p.id)}</h2>${price(p)}<ul>${['b1','b2','b3','b4','adj','b5'].map(k=>`<li>${T(k)}</li>`).join('')}<li>${T('dur')}: ${p.months} ${T('mo')}</li></ul><a class="btn" href="#pay/${p.id}">${T('conf')}</a></div>`,
+pkg:p=>`<div class="card"><h2>${T(p.id)}</h2>${price(p)}<ul>${packageFeatures[p.id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="#pay/${p.id}">${T('conf')}</a></div>`,
 reg:()=>`<h2>${T('reg')}</h2><form id="reg">${field('full_name','name','text','minlength=3 maxlength=80')}${field('age','age','number','min=10 max=90')}<label>${T('gender')}<select name="gender"><option value="male">${T('m')}</option><option value="female">${T('f')}</option></select></label>${field('phone','phone','tel')}${field('pass','pass','password','minlength=8')}<label><input type="checkbox" name="guard" style="width:auto"> ${T('guard')}</label><button class="btn">${T('reg')}</button></form><p>${link('login','login')}</p>`,
 login:()=>`<h2>${T('login')}</h2><form id="login">${field('phone','phone','tel')}${field('pass','pass','password')}<button class="btn">${T('login')}</button></form><p>${link('reg','reg')} | <a href="${wa(t('forgot'))}" target="_blank" rel="noopener">${T('forgot')}</a></p>`,
-pay:p=>`<h2>${T('pay')}: ${T(p.id)}</h2>${price(p)}<div class="card">${T('to')}<div class="price" dir="ltr">01068702765</div><button class="btn ghost" data-copy>${T('copy')}</button></div><form id="pay" data-id="${p.id}"><label>${T('method')}<select name="method"><option value="instapay">InstaPay</option><option value="vodafone">Vodafone Cash</option></select></label>${field('sender','sender','text','minlength=3 maxlength=60')}${field('file','shot','file','accept="image/jpeg,image/png,image/webp"')}<button class="btn">${T('send')}</button></form>`,
+pay:p=>`<h2>${T('pay')}: ${T(p.id)}</h2>${price(p)}<div class="card">${T('to')}<div class="price" dir="ltr">01002915031</div><button class="btn ghost" data-copy>${T('copy')}</button><p>ابعت صورة التحويل على واتساب: <bdi>01068702765</bdi></p></div><p class="card">بعد تفعيل الاشتراك لا يمكن استرداد المبلغ المدفوع.</p><form id="pay" data-id="${p.id}"><label>${T('method')}<select name="method"><option value="instapay">InstaPay</option><option value="vodafone">Vodafone Cash</option></select></label>${field('sender','sender','text','minlength=3 maxlength=60')}${field('file','shot','file','accept="image/jpeg,image/png,image/webp"')}<button class="btn">${T('send')}</button></form>`,
 done:p=>`<h2>${T('done')}</h2><a class="btn" target="_blank" rel="noopener" href="${wa((L=='ar'?'مرحباً، أنا ':'Hi, I am ')+me.full_name+' - '+t(p.id))}">${T('wa')}</a> ${link('dash','dash')}`,
 privacy:()=>`<h2>${T('priv')}</h2><p>${T('ptxt')}</p>`,
 dash:async()=>{const{data=[]}=await db.from('subscriptions').select().eq('user_id',me.id).order('created_at',{ascending:false});return `<h2>${esc(me.full_name)}</h2><p>${T('age')}: ${me.age} | ${T(me.gender=='male'?'m':'f')} | <bdi>${me.phone}</bdi></p>${data?.length?data.map(s=>`<div class="card">${sub(s)}</div>`).join(''):`<p>${T('none')}</p>${link('packs','packs','btn')}`}`},
@@ -147,7 +147,7 @@ addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)retu
 if(b.id=='lang'){L=localStorage.lang=L=='ar'?'en':'ar';render()}
 if(b.id=='theme'){const h=document.documentElement.dataset;h.theme=localStorage.theme=h.theme=='dark'?'light':'dark'}
 if(b.id=='out'){await db.auth.signOut();await session();go('home')}
-if('copy'in b.dataset){await navigator.clipboard.writeText('01068702765');say('copied')}
+if('copy'in b.dataset){await navigator.clipboard.writeText('01002915031');say('copied')}
 if(b.dataset.img){const w=open();const{data}=await db.storage.from('receipts').createSignedUrl(b.dataset.img,60);data&&w?w.location=data.signedUrl:say('e_gen')}
 if(b.dataset.set){const{error}=await db.from('subscriptions').update({status:b.dataset.set}).eq('id',b.dataset.id);error?say('e_gen'):render()}});
 addEventListener('input',e=>{if(e.target.name=='key'){const f=e.target.form;[f.ar.value,f.en.value]=D[e.target.value]}
