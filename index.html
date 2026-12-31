@@ -345,7 +345,7 @@ addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object
 try{
 if(f.id=='calc'){const k=Math.round((10*v.weight+6.25*v.height-5*v.age+(v.gender=='male'?5:-161))*v.act/50)*50;$('#out_c').textContent=t('res')+': '+k}
 else if(f.id=='reg'){const ph=phone(v.phone);if(!ph)return say('e_phone');if(v.full_name.trim().length<3||(v.age<18&&!v.guard))return say('e_data');
-const{data,error}=await db.auth.signUp({email:email(ph),password:v.pass,options:{data:{full_name:v.full_name.trim(),age:+v.age,gender:v.gender,phone:ph,guardian:!!v.guard}}});if(error||!data.session)return say('e_gen');await after()}
+const{data,error}=await db.auth.signUp({email:email(ph),password:v.pass,options:{data:{full_name:v.full_name.trim(),age:+v.age,gender:v.gender,phone:ph,guardian:!!v.guard}}});if(error){console.error('Registration error:',error);$('#msg').textContent='خطأ التسجيل: '+error.message;return}if(!data.session){$('#msg').textContent='تم إنشاء الحساب لكن لم يتم فتح جلسة دخول. جرّب تسجيل الدخول بنفس الرقم وكلمة السر.';return}await after()}
 else if(f.id=='login'){const{error}=await db.auth.signInWithPassword({email:email(phone(v.phone)),password:v.pass});if(error)return say('e_login');await after()}
 else if(f.id=='pay'){const x=v.file,ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[x.type];if(!ext||x.size>5242880)return say('e_file');
 const path=`${me.id}/${crypto.randomUUID()}.${ext}`;let{error}=await db.storage.from('receipts').upload(path,x);if(error)return say('e_file');
